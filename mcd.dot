@@ -1,0 +1,63 @@
+digraph MCD {
+  graph [rankdir=TB, splines=polyline, nodesep=0.35, ranksep=0.65, bgcolor="white",
+         label="MCD – Plateforme CTF", labelloc=t, fontsize=22, fontname="Arial",
+         pad=0.25];
+  node [shape=record, style="rounded,filled", fillcolor="#F4F7FB",
+        color="#34495E", fontname="Arial", fontsize=9, margin="0.10,0.07"];
+  edge [fontname="Arial", fontsize=8, color="#34495E", arrowsize=0.7];
+
+  PARTICIPANT [label="{PARTICIPANT|id_participant (PK)\lpseudo (unique)\lemail (unique)\lempreinte_mdp\ldate_inscription\lpays (facultatif)\l}"];
+  JOUEUR [label="{JOUEUR|id_participant (PK, héritage)\l}"];
+  ORGANISATEUR [label="{ORGANISATEUR|id_participant (PK, héritage)\l}"];
+  EQUIPE [label="{EQUIPE|id_equipe (PK)\lnom_equipe (unique)\l}"];
+  EVENEMENT [label="{EVENEMENT|id_evenement (PK)\lnom\ldescription\ldate_heure_debut\ldate_heure_fin\l}"];
+  EPREUVE [label="{EPREUVE|id_epreuve (PK)\ltitre\lenonce\ldifficulte\lpoints\lflag_hache\l}"];
+  DOMAINE [label="{DOMAINE|nom_domaine (PK)\l}"];
+  SOUMISSION [label="{SOUMISSION|id_soumission (PK)\ldate_heure\lflag_propose\lresultat\l}"];
+  INDICE [label="{INDICE|id_indice (PK)\ltexte\lcout_points\l}"];
+
+  INSCRIPTION [shape=record, fillcolor="#FFF4DC", label="{INSCRIPTION (association)|date_inscription\ldate_disqualification (facultatif)\lmotif (facultatif)\l}"];
+  APPARTIENT [shape=diamond, width=1.35, height=0.7, fillcolor="#FFF4DC", label="APPARTIENT\\n(date_arrivee)"];
+  CAPITAINE [shape=diamond, width=1.1, height=0.65, fillcolor="#FFF4DC", label="CAPITAINE"];
+  CREER_EVT [shape=diamond, width=0.9, height=0.6, fillcolor="#FFF4DC", label="CREE"];
+  PROPOSE [shape=diamond, width=0.9, height=0.6, fillcolor="#FFF4DC", label="PROPOSE"];
+  REDIGE [shape=diamond, width=0.9, height=0.6, fillcolor="#FFF4DC", label="REDIGE"];
+  RELVE [shape=diamond, width=0.9, height=0.6, fillcolor="#FFF4DC", label="RELEVE DE"];
+  EFFECTUE [shape=diamond, width=0.9, height=0.6, fillcolor="#FFF4DC", label="EFFECTUE"];
+  CONCERNE [shape=diamond, width=0.9, height=0.6, fillcolor="#FFF4DC", label="CONCERNE"];
+  POUR_EQUIPE [shape=diamond, width=0.9, height=0.6, fillcolor="#FFF4DC", label="POUR"];
+  POSSEDE [shape=diamond, width=0.9, height=0.6, fillcolor="#FFF4DC", label="POSSEDE"];
+  DEBLOQUE [shape=record, fillcolor="#FFF4DC", label="{DEBLOQUE|date_deblocage\l}"];
+
+  PARTICIPANT -> JOUEUR [label="spécialisation totale et exclusive"];
+  PARTICIPANT -> ORGANISATEUR [label="spécialisation totale et exclusive"];
+
+  JOUEUR -> APPARTIENT [label="0,1"];
+  APPARTIENT -> EQUIPE [label="1,5"];
+  JOUEUR -> CAPITAINE [label="0,N"];
+  CAPITAINE -> EQUIPE [label="1,1"];
+
+  ORGANISATEUR -> CREER_EVT [label="0,N"];
+  CREER_EVT -> EVENEMENT [label="1,1"];
+  EVENEMENT -> PROPOSE [label="1,N"];
+  PROPOSE -> EPREUVE [label="1,1"];
+  ORGANISATEUR -> REDIGE [label="0,N"];
+  REDIGE -> EPREUVE [label="1,1"];
+  DOMAINE -> RELVE [label="0,N"];
+  RELVE -> EPREUVE [label="1,1"];
+
+  EQUIPE -> INSCRIPTION [label="0,N"];
+  INSCRIPTION -> EVENEMENT [label="0,N"];
+
+  JOUEUR -> EFFECTUE [label="0,N"];
+  EFFECTUE -> SOUMISSION [label="1,1"];
+  EPREUVE -> CONCERNE [label="0,N"];
+  CONCERNE -> SOUMISSION [label="1,1"];
+  EQUIPE -> POUR_EQUIPE [label="0,N"];
+  POUR_EQUIPE -> SOUMISSION [label="1,1"];
+
+  EPREUVE -> POSSEDE [label="0,N"];
+  POSSEDE -> INDICE [label="1,1"];
+  EQUIPE -> DEBLOQUE [label="0,N"];
+  DEBLOQUE -> INDICE [label="0,N"];
+}
