@@ -112,3 +112,15 @@ Le modèle évite donc les répétitions d'informations et limite les anomalies 
 - `mcd.dot` : fichier source du schéma, modifiable avec Graphviz.
 
 Le MCD devra être vérifié dans un outil de modélisation avant le rendu final. La capture `mcd.png` est fournie pour illustrer le modèle dans ce rapport.
+## Partie 2 : MLD
+
+- **EQUIPE** (**eq_id**, eq_nom, #pa_id_capitaine)
+- **PARTICIPANT** (**pa_id**, pa_pseudo, pa_email, pa_mdp_hash, pa_date_inscription, pa_pays, pa_role, #eq_id, eq_date_adhesion)
+- **EVENEMENT** (**ev_id**, ev_nom, ev_description, ev_date_debut, ev_date_fin, #pa_id_organisateur)
+- **INSCRIPTION** (**#eq_id**, **#ev_id**, in_date_inscription, in_disqualifiee, in_date_disqualification, in_motif_disqualification)
+- **DOMAINE** (**do_id**, do_nom)
+- **EPREUVE** (**ep_id**, ep_titre, ep_enonce, ep_difficulte, ep_points, ep_flag_hash, #ev_id, #do_id, #pa_id_organisateur)
+- **INDICE** (**ind_id**, ind_texte, ind_cout, #ep_id)
+- **DEBLOCAGE_INDICE** (**#eq_id**, **#ind_id**, de_date_deblocage)
+- **SOUMISSION** (**so_id**, so_date_heure, so_flag_propose, so_resultat, #pa_id_joueur, #ep_id)
+
